@@ -1,3 +1,4 @@
+
 # Alkahest Class Descriptions
 
 This page provides a detailed description of each class in the Alkahest project.
@@ -9,6 +10,14 @@ An instance of the `Database` class represents a whole database. It has two main
 - `name`: The name of the database.
 - `schemas`: A dictionary of `Schema` objects that represent the schemas in the database.
 
+**Example:**
+
+```python
+database = Database('AlembIQ', [schema])
+print(database.name)  # Outputs: 'AlembIQ'
+print(database.schemas[0].name)  # Outputs: 'LabManagement'
+```
+
 ## Schema Class
 
 The `Schema` class represents a schema within the database. A schema is a way to logically group tables in a database. Each `Schema` object has two main attributes:
@@ -16,12 +25,27 @@ The `Schema` class represents a schema within the database. A schema is a way to
 - `name`: The name of the schema.
 - `tables`: A dictionary of `Table` objects that represent the tables in the schema.
 
+**Example:**
+
+```python
+schema = Schema('LabManagement', [table])
+print(schema.name)  # Outputs: 'LabManagement'
+print(schema.tables[0].name)  # Outputs: 'Lab'
+```
+
 ## Table Class
 
 The `Table` class represents a table within a schema. Each `Table` object has two main attributes:
 
 - `name`: The name of the table.
 - `columns`: A dictionary of `Column` objects that represent the columns in the table.
+
+```python
+table = Table('Lab', [id_column, name_column])
+print(table.name)  # Outputs: 'Lab'
+print(table.columns[0].name)  # Outputs: 'id'
+print(table.columns[1].name)  # Outputs: 'name'
+```
 
 ## Column Class
 
@@ -34,6 +58,14 @@ The `Column` class represents a column within a table. Each `Column` object has 
 - `primary_key`: A boolean that indicates whether the column is a primary key.
 - `foreign_keys`: A list of `ForeignKey` objects that represent the foreign keys of the column.
 
+**Example:**
+
+```python
+id_column = Column('id', integer)
+print(id_column.name)  # Outputs: 'id'
+print(id_column.type.name)  # Outputs: 'integer'
+```
+
 ## DataType Class
 
 The `DataType` class represents a data type of a column. Each `DataType` object has three attributes:
@@ -41,6 +73,13 @@ The `DataType` class represents a data type of a column. Each `DataType` object 
 - `dbml`: The name of the data type in DBML.
 - `sqlalchemy`: The name of the data type in SQLAlchemy.
 - `sql`: The name of the data type in SQL.
+
+**Example:**
+
+```python
+integer = DataType('integer')
+print(integer.name)  # Outputs: 'integer'
+```
 
 ## ForeignKey Class
 
