@@ -20,11 +20,15 @@ The following diagram illustrates the relationships between these classes:
 
 ```
 Database
-└── Schema
-    └── Table
-        └── Column
-            ├── DataType
-            └── ForeignKey
+├── Schema
+│   └── Table
+│       ├── Column
+│       │   ├── DataType
+│       │   └── ForeignKey
+│       ├── Enum
+│       └── View
+└── Relationship
+
 ```
 
 ## Markdown Support
