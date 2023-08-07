@@ -25,10 +25,9 @@ Database
 │       ├── Column
 │       │   ├── DataType
 │       │   └── ForeignKey
-│       ├── Enum
-│       └── View
+│       └── Enum
+├── View
 └── Relationship
-
 ```
 
 ## Markdown Support
