@@ -1,7 +1,18 @@
-
 # Alkahest Class Descriptions
 
-This page provides a detailed description of each class in the Alkahest project.
+This page provides a detailed description of each class in the Alkahest project, including the central `Translator` class and various database component classes such as `DataType`, `Column`, `Table`, `ForeignKey`, and others.
+
+## Translator Class
+
+The `Translator` class provides methods to translate Alkahest objects into their respective representations in DBML, SQL, and SQLAlchemy. Each `Translator` object has one attribute:
+
+- `obj`: The Alkahest object to be translated.
+
+This class has the following methods:
+
+- `to_dbml()`: Translates the Alkahest object into its DBML representation.
+- `to_sqlalchemy()`: Translates the Alkahest object into its SQLAlchemy representation.
+- `to_sql()`: Translates the Alkahest object into its SQL representation.
 
 ## Database Class
 
@@ -9,6 +20,7 @@ An instance of the `Database` class represents a whole database. It has two main
 
 - `name`: The name of the database.
 - `schemas`: A dictionary of `Schema` objects that represent the schemas in the database.
+- `notes`: An optional string representing the Markdown documentation for this database.
 
 **Example:**
 
@@ -24,6 +36,7 @@ The `Schema` class represents a schema within the database. A schema is a way to
 
 - `name`: The name of the schema.
 - `tables`: A dictionary of `Table` objects that represent the tables in the schema.
+- `notes`: An optional string representing the Markdown documentation for this schema.
 
 **Example:**
 
@@ -39,6 +52,7 @@ The `Table` class represents a table within a schema. Each `Table` object has tw
 
 - `name`: The name of the table.
 - `columns`: A dictionary of `Column` objects that represent the columns in the table.
+- `notes`: An optional string representing the Markdown documentation for this table.
 
 ```python
 table = Table('Lab', [id_column, name_column])
@@ -57,6 +71,7 @@ The `Column` class represents a column within a table. Each `Column` object has 
 - `default_value`: The default value of the column.
 - `primary_key`: A boolean that indicates whether the column is a primary key.
 - `foreign_keys`: A list of `ForeignKey` objects that represent the foreign keys of the column.
+- `notes`: An optional string representing the Markdown documentation for this column.
 
 **Example:**
 
@@ -88,6 +103,7 @@ The `ForeignKey` class represents a foreign key in a column. Each `ForeignKey` o
 - `name`: The name of the foreign key.
 - `table`: The name of the table the foreign key references.
 - `column`: The name of the column the foreign key references.
+- `notes`: An optional string representing the Markdown documentation for this foreign key.
 
 ## Relationship Class
 
@@ -98,6 +114,7 @@ The `Relationship` class represents a relationship between two tables in a datab
 - `column1`: The column in the first table involved in the relationship.
 - `column2`: The column in the second table involved in the relationship.
 - `foreign_keys`: The foreign keys defining the relationship.
+- `notes`: An optional string representing the Markdown documentation for this relationship.
 
 ## View Class
 
@@ -106,15 +123,13 @@ The `View` class represents a view in a database. Each `View` object has three a
 - `name`: The name of the view.
 - `columns`: The columns in the view.
 - `query`: The SQL query that defines the view.
+- `notes`: An optional string representing the Markdown documentation for this view.
 
-## Translator Class
+## Enum Class
 
-The `Translator` class provides methods to translate Alkahest objects into their respective representations in DBML, SQL, and SQLAlchemy. Each `Translator` object has one attribute:
+An instance of the `Enum` class represents an enumeration in a database. It has two main attributes:
 
-- `obj`: The Alkahest object to be translated.
+- `name`: The name of the enumeration.
+- `values`: The values of the enumeration.
 
-This class has the following methods:
-
-- `to_dbml()`: Translates the Alkahest object into its DBML representation.
-- `to_sqlalchemy()`: Translates the Alkahest object into its SQLAlchemy representation.
-- `to_sql()`: Translates the Alkahest object into its SQL representation.
+This class is used when you want to represent a column that can only take one of a small set of possible values, such as days of the week, seasons, etc.
